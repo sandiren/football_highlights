@@ -29,6 +29,14 @@ def init_db():
         ''')
         conn.commit()
 
+
+def ensure_data_seeded():
+    """Ensure the highlights table exists and has at least attempted to fetch data."""
+    init_db()
+    highlights = get_cached_highlights()
+    if not highlights:
+        update_highlights()
+
 # Fetch recent matches from football-data.org (past 2 days, finished only)
 def fetch_recent_matches():
     end_date = datetime.now()
@@ -130,11 +138,10 @@ def get_highlights():
     return jsonify(highlights)
 
 # Initialize and schedule updates
+ensure_data_seeded()
+scheduler = BackgroundScheduler(daemon=True)
+scheduler.add_job(update_highlights, 'interval', minutes=15)
+scheduler.start()
+
 if __name__ == '__main__':
-    init_db()
-    print(update_highlights)
-    #update_highlights()  # Initial fetch
-    scheduler = BackgroundScheduler()
-    scheduler.add_job(update_highlights, 'interval', minutes=15)
-    scheduler.start()
-    app.run(debug=True)
+    app.run(debug=True, host='0.0.0.0')
