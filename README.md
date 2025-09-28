@@ -27,6 +27,21 @@ Python 3.8+
 pip (Python package manager)
 Internet connection for API calls
 
+Configuration
+
+1. Sign up for a free account at [football-data.org](https://www.football-data.org/) to obtain an API token.
+2. Create a `.env` file in the project root (same folder as `app.py`) containing:
+
+   ```bash
+   FOOTBALL_DATA_API_KEY=your_token_here
+   ```
+
+   Alternatively, export the variable directly in your shell session:
+
+   ```bash
+   export FOOTBALL_DATA_API_KEY=your_token_here
+   ```
+
 Installation
 
 Clone the Repository:
@@ -48,11 +63,23 @@ football-highlights-app/
 
 
 Run the App:
-python football_highlights_app.py
+Load the environment variables, then start Flask:
+
+```bash
+# if you stored the key in .env
+source .env
+
+# run the development server
+flask --app app run
+```
+
+You can also run `python app.py` after exporting `FOOTBALL_DATA_API_KEY` in the shell.
 
 
 Access at http://localhost:5000.
 The app initializes the SQLite database and fetches initial data.
+
+Troubleshooting: If highlights do not appear, double-check that `FOOTBALL_DATA_API_KEY` is set and valid—the app returns empty results when the token is missing or rejected by the API.
 
 
 
